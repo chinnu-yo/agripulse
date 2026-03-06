@@ -1,0 +1,229 @@
+:root {
+    --primary-green: #228B22;
+    --secondary-brown: #8B4513;
+    --optimal-green: #28a745;
+    --deficient-yellow: #ffc107;
+    --critical-red: #dc3545;
+    --bg-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--primary-green);
+}
+
+header h1 {
+    color: var(--primary-green);
+    font-size: 2.5rem;
+}
+
+header p {
+    color: var(--secondary-brown);
+    font-weight: bold;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.primary-btn {
+    background-color: var(--primary-green);
+    color: white;
+    width: 100%;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background-color: #1a6e1a;
+}
+
+.secondary-btn {
+    background-color: #f1f1f1;
+    color: var(--text-color);
+    border: 1px solid #ccc;
+    width: 100%;
+}
+
+.secondary-btn:hover {
+    background-color: #e2e2e2;
+}
+
+.error-banner {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    padding: 10px;
+    border-radius: 4px;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Loader */
+#loading-section {
+    text-align: center;
+    margin: 50px 0;
+}
+
+.loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid var(--primary-green);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px auto;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Results Grid */
+.results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.score-card {
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.score-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 15px auto;
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    background-color: var(--primary-green);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.health-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+}
+
+.bg-green {
+    background-color: var(--optimal-green) !important;
+}
+
+.bg-yellow {
+    background-color: var(--deficient-yellow) !important;
+    color: #333 !important;
+}
+
+.bg-red {
+    background-color: var(--critical-red) !important;
+}
+
+.ai-card {
+    grid-column: 1 / -1;
+    background-color: #e9f5e9;
+    border-left: 5px solid var(--primary-green);
+}
+
+.json-panel pre {
+    background: #2d2d2d;
+    color: #f8f8f2;
+    padding: 15px;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+.download-sample {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+.actions {
+    text-align: center;
+    margin-top: 20px;
+}
