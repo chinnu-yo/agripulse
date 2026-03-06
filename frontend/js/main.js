@@ -1,6 +1,5 @@
-// Determine API URL based on environment (fallback to localhost for dev)
-const isProd = window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1';
-const API_URL = isProd ? 'https://agripulse-api.onrender.com/api/analyze' : 'http://127.0.0.1:5000/api/analyze';
+// Use relative path for unified deployment
+const API_URL = '/api/analyze';
 
 document.getElementById('upload-form').addEventListener('submit', async (e) => {
     e.preventDefault();

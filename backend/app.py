@@ -1,17 +1,29 @@
 import os
 import io
 import sys
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 
 # Add local modules
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from modules import csv_parser, crop_config, scoring_engine, deficiency_detector, recommendation_engine, ai_integration, json_formatter
 
-app = Flask(__name__)
+frontend_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../frontend')
+app = Flask(__name__, static_folder=frontend_dir, static_url_path='')
+
 # Allow CORS for deployed frontend domain
 origins = os.environ.get("ALLOWED_ORIGINS", "*")
 CORS(app, resources={r"/api/*": {"origins": origins}})
+
+@app.route('/')
+def serve_index():
+    return send_from_directory(app.static_folder, 'index.html')
+
+@app.route('/<path:path>')
+def serve_static(path):
+    if os.path.exists(os.path.join(app.static_folder, path)):
+        return send_from_directory(app.static_folder, path)
+    return send_from_directory(app.static_folder, 'index.html')
 
 @app.route('/api/health', methods=['GET'])
 def health():
@@ -49,7 +61,6 @@ def analyze():
         fertilizer_plan = recommendation_engine.generate(deficiencies, soil_data, config)
         
         ai_explanation = ai_integration.explain(soil_data, target_crop, deficiencies, fertilizer_plan)
-        
         # 3. Format output explicitly matching hackathon strict JSON Schema
         result = json_formatter.format_response(
             soil_data['soil_id'],

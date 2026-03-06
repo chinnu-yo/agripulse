@@ -67,7 +67,7 @@ Instructions for your response:
             },
             timeout=5.0
         )
-        
+        print(response)
         if response.status_code == 200:
             data = response.json()
             return data["candidates"][0]["content"]["parts"][0]["text"].strip()
