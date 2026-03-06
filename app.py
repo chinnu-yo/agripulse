@@ -1,29 +1,22 @@
 import os
 import io
 import sys
-from flask import Flask, request, jsonify, send_from_directory
+from flask import Flask, request, jsonify, render_template
 from flask_cors import CORS
 
 # Add local modules
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from modules import csv_parser, crop_config, scoring_engine, deficiency_detector, recommendation_engine, ai_integration, json_formatter
 
-frontend_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../frontend')
-app = Flask(__name__, static_folder=frontend_dir, static_url_path='')
+app = Flask(__name__)
 
 # Allow CORS for deployed frontend domain
 origins = os.environ.get("ALLOWED_ORIGINS", "*")
 CORS(app, resources={r"/api/*": {"origins": origins}})
 
 @app.route('/')
-def serve_index():
-    return send_from_directory(app.static_folder, 'index.html')
-
-@app.route('/<path:path>')
-def serve_static(path):
-    if os.path.exists(os.path.join(app.static_folder, path)):
-        return send_from_directory(app.static_folder, path)
-    return send_from_directory(app.static_folder, 'index.html')
+def home():
+    return render_template('index.html')
 
 @app.route('/api/health', methods=['GET'])
 def health():
